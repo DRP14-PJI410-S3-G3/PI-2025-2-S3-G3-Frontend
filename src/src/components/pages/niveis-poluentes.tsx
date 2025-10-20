@@ -1,7 +1,9 @@
+import { PageHeader } from "@/components/page-header";
+
 export function NiveisPoluentes() {
   return (
     <div>
-      <h2 className="text-3xl font-bold mb-4">Níveis de Poluentes</h2>
+      <PageHeader title="Níveis de Poluentes" />
       <p className="text-muted-foreground">
         Conteúdo da página de níveis de poluentes.
       </p>

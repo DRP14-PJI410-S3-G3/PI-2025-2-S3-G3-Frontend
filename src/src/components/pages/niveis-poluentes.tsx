@@ -142,7 +142,7 @@ export function NiveisPoluentes() {
       {/* Weekly Comparison Chart */}
       <Card>
         <CardHeader>
-          <CardTitle>Comparativo entre Dias das Semanas</CardTitle>
+          <CardTitle>Comparativo entre Dias da Semana</CardTitle>
           <CardDescription>
             Comparação de níveis de poluentes por dia da semana
           </CardDescription>

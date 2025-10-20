@@ -130,7 +130,7 @@ export function VolumeVeiculos() {
       {/* Weekly Comparison Chart */}
       <Card>
         <CardHeader>
-          <CardTitle>Comparativo entre Dias das Semanas</CardTitle>
+          <CardTitle>Comparativo entre Dias da Semana</CardTitle>
           <CardDescription>
             Comparação de volume de veículos por dia da semana
           </CardDescription>

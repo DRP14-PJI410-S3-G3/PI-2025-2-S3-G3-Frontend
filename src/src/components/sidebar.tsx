@@ -26,9 +26,9 @@ const menuItems = [
 
 export function Sidebar({ currentPage, onPageChange }: SidebarProps) {
   return (
-    <div className="flex h-screen w-64 flex-col border-r bg-card">
+    <div className="fixed left-0 top-0 flex h-screen w-64 flex-col border-r bg-card overflow-y-auto">
       {/* Title */}
-      <div className="border-b p-6">
+      <div className="border-b p-6 flex-shrink-0">
         <h1 className="text-xl font-bold text-foreground">
           Painel de Monitoramento Ambiental
         </h1>

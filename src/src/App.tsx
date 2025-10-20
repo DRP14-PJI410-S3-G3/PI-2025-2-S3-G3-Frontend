@@ -11,7 +11,7 @@ function App() {
     <div className="flex min-h-screen bg-background">
       <Sidebar currentPage={currentPage} onPageChange={setCurrentPage} />
 
-      <main className="flex-1 p-8">
+      <main className="flex-1 p-8 ml-64">
         <div className="mx-auto max-w-7xl">
           {currentPage === "status" && <StatusAtual />}
           {currentPage === "poluentes" && <NiveisPoluentes />}

@@ -4,40 +4,48 @@ import { Input } from "@/components/ui/input";
 
 interface PageHeaderProps {
   title: string;
+  showPeriodPicker?: boolean;
 }
 
-export function PageHeader({ title }: PageHeaderProps) {
+export function PageHeader({
+  title,
+  showPeriodPicker = true,
+}: PageHeaderProps) {
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
 
   return (
-    <div className="mb-8">
-      <h2 className="text-3xl text-foreground font-bold mb-6">{title}</h2>
+    <div className="mb-6 sm:mb-8">
+      <h2 className="text-2xl sm:text-3xl text-foreground font-bold mb-4 sm:mb-6">
+        {title}
+      </h2>
 
-      <div className="flex items-center gap-4">
-        <div className="flex items-center gap-2">
-          <Calendar className="h-5 w-5 text-muted-foreground" />
-          <label className="text-sm font-medium text-foreground">
-            Período:
-          </label>
-        </div>
+      {showPeriodPicker && (
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
+          <div className="flex items-center gap-2">
+            <Calendar className="h-5 w-5 text-muted-foreground" />
+            <label className="text-sm font-medium text-foreground">
+              Período:
+            </label>
+          </div>
 
-        <div className="flex items-center gap-2">
-          <Input
-            type="date"
-            value={startDate}
-            onChange={(e) => setStartDate(e.target.value)}
-            className="w-auto"
-          />
-          <span className="text-muted-foreground">até</span>
-          <Input
-            type="date"
-            value={endDate}
-            onChange={(e) => setEndDate(e.target.value)}
-            className="w-auto"
-          />
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2">
+            <Input
+              type="date"
+              value={startDate}
+              onChange={(e) => setStartDate(e.target.value)}
+              className="w-full sm:w-auto"
+            />
+            <span className="text-muted-foreground hidden sm:inline">até</span>
+            <Input
+              type="date"
+              value={endDate}
+              onChange={(e) => setEndDate(e.target.value)}
+              className="w-full sm:w-auto"
+            />
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

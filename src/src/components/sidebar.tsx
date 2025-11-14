@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 interface SidebarProps {
   currentPage: string;
   onPageChange: (page: string) => void;
+  onNavigate?: () => void;
 }
 
 const menuItems = [
@@ -24,9 +25,18 @@ const menuItems = [
   },
 ];
 
-export function Sidebar({ currentPage, onPageChange }: SidebarProps) {
+export function Sidebar({
+  currentPage,
+  onPageChange,
+  onNavigate,
+}: SidebarProps) {
+  const handleNavigation = (page: string) => {
+    onPageChange(page);
+    onNavigate?.();
+  };
+
   return (
-    <div className="fixed left-0 top-0 flex h-screen w-64 flex-col border-r bg-card overflow-y-auto">
+    <div className="flex h-full w-full flex-col bg-card">
       {/* Title */}
       <div className="border-b p-6 flex-shrink-0">
         <h1 className="text-xl font-bold text-foreground">
@@ -43,7 +53,7 @@ export function Sidebar({ currentPage, onPageChange }: SidebarProps) {
           return (
             <button
               key={item.id}
-              onClick={() => onPageChange(item.id)}
+              onClick={() => handleNavigation(item.id)}
               className={cn(
                 "flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
                 isActive

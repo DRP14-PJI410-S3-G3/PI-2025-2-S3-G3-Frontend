@@ -1,5 +1,11 @@
 import { PageHeader } from "@/components/page-header";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import {
   LineChart,
@@ -51,14 +57,18 @@ export function StatusAtual() {
   return (
     <div className="space-y-6">
       <PageHeader title="Status Atual" showPeriodPicker={false} />
-      
+
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <Card>
           <CardHeader>
             <CardTitle className="text-lg">Qualidade do ar agora</CardTitle>
           </CardHeader>
           <CardContent>
-            <Badge className={`${getStatusColor(airQualityStatus)} text-white text-xl px-6 py-2`}>
+            <Badge
+              className={`${getStatusColor(
+                airQualityStatus
+              )} text-white text-xl px-6 py-2`}
+            >
               {airQualityStatus}
             </Badge>
           </CardContent>
@@ -66,7 +76,9 @@ export function StatusAtual() {
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-lg">Possibilidade de ultrapassar limites em breve</CardTitle>
+            <CardTitle className="text-lg">
+              Possibilidade de ultrapassar limites em breve
+            </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="text-4xl font-bold text-foreground">
@@ -78,25 +90,31 @@ export function StatusAtual() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Previsão para as próximas horas</CardTitle>
+          <CardTitle className="text-lg sm:text-xl">
+            Previsão para as próximas horas
+          </CardTitle>
           <CardDescription>
             Probabilidade de ultrapassar limites de qualidade do ar
           </CardDescription>
         </CardHeader>
-        <CardContent>
-          <ResponsiveContainer width="100%" height={350}>
+        <CardContent className="px-2 sm:px-6">
+          <ResponsiveContainer
+            width="100%"
+            height={300}
+            className="sm:h-[350px]"
+          >
             <LineChart data={forecastData}>
               <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
               <XAxis
                 dataKey="time"
                 className="text-xs"
-                tick={{ fill: "hsl(var(--foreground))" }}
+                tick={{ fill: "hsl(var(--foreground))", fontSize: 12 }}
               />
               <YAxis
                 domain={[0, 100]}
                 className="text-xs"
-                tick={{ fill: "hsl(var(--foreground))" }}
-                label={{ value: '%', angle: -90, position: 'insideLeft' }}
+                tick={{ fill: "hsl(var(--foreground))", fontSize: 12 }}
+                label={{ value: "%", angle: -90, position: "insideLeft" }}
               />
               <Tooltip
                 contentStyle={{
@@ -105,9 +123,9 @@ export function StatusAtual() {
                   borderRadius: "6px",
                   color: "hsl(var(--foreground))",
                 }}
-                formatter={(value) => [`${value}%`, 'Probabilidade']}
+                formatter={(value) => [`${value}%`, "Probabilidade"]}
               />
-              <Legend />
+              <Legend wrapperStyle={{ fontSize: "14px" }} />
               <Line
                 type="monotone"
                 dataKey="probability"

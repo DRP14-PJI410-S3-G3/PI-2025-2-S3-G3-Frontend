@@ -58,6 +58,40 @@ const weeklyData = [
   { day: "Sáb", Leves: 3500, Pesados: 1150 },
 ];
 
+// Mock data for month comparison
+const monthData = [
+  { day: "1", Leves: 4800, Pesados: 1600 },
+  { day: "2", Leves: 4600, Pesados: 1550 },
+  { day: "3", Leves: 4400, Pesados: 1500 },
+  { day: "4", Leves: 4200, Pesados: 1450 },
+  { day: "5", Leves: 4000, Pesados: 1400 },
+  { day: "6", Leves: 3800, Pesados: 1350 },
+  { day: "7", Leves: 3600, Pesados: 1300 },
+  { day: "8", Leves: 3900, Pesados: 1380 },
+  { day: "9", Leves: 4300, Pesados: 1480 },
+  { day: "10", Leves: 4600, Pesados: 1550 },
+  { day: "11", Leves: 4700, Pesados: 1580 },
+  { day: "12", Leves: 4900, Pesados: 1650 },
+  { day: "13", Leves: 4800, Pesados: 1600 },
+  { day: "14", Leves: 4600, Pesados: 1550 },
+  { day: "15", Leves: 4400, Pesados: 1500 },
+  { day: "16", Leves: 4200, Pesados: 1450 },
+  { day: "17", Leves: 4000, Pesados: 1400 },
+  { day: "18", Leves: 3800, Pesados: 1350 },
+  { day: "19", Leves: 3600, Pesados: 1300 },
+  { day: "20", Leves: 3900, Pesados: 1380 },
+  { day: "21", Leves: 4300, Pesados: 1480 },
+  { day: "22", Leves: 4600, Pesados: 1550 },
+  { day: "23", Leves: 4700, Pesados: 1580 },
+  { day: "24", Leves: 4900, Pesados: 1650 },
+  { day: "25", Leves: 4400, Pesados: 1500 },
+  { day: "26", Leves: 4200, Pesados: 1450 },
+  { day: "27", Leves: 4000, Pesados: 1400 },
+  { day: "28", Leves: 3800, Pesados: 1350 },
+  { day: "29", Leves: 3600, Pesados: 1300 },
+  { day: "300", Leves: 3900, Pesados: 1380 }
+];
+
 // Mock data for monthly comparison
 const monthlyData = [
   { month: "Jan", Leves: 4800, Pesados: 1600 },
@@ -138,6 +172,44 @@ export function VolumeVeiculos() {
         <CardContent>
           <ResponsiveContainer width="100%" height={350}>
             <BarChart data={weeklyData}>
+              <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
+              <XAxis
+                dataKey="day"
+                className="text-xs"
+                tick={{ fill: "hsl(var(--foreground))" }}
+              />
+              <YAxis
+                domain={[0, 5000]}
+                className="text-xs"
+                tick={{ fill: "hsl(var(--foreground))" }}
+              />
+              <Tooltip
+                contentStyle={{
+                  backgroundColor: "hsl(var(--card))",
+                  border: "1px solid hsl(var(--border))",
+                  borderRadius: "6px",
+                  color: "hsl(var(--foreground))",
+                }}
+              />
+              <Legend />
+              <Bar dataKey="Leves" stackId="a" fill="hsl(var(--chart-1))" />
+              <Bar dataKey="Pesados" stackId="a" fill="hsl(var(--chart-2))" />
+            </BarChart>
+          </ResponsiveContainer>
+        </CardContent>
+      </Card>
+
+      {/* Monthly Comparison Chart */}
+      <Card>
+        <CardHeader>
+          <CardTitle>Evolução Mensal</CardTitle>
+          <CardDescription>
+            Comparação de volume de veículos no mês
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <ResponsiveContainer width="100%" height={350}>
+            <BarChart data={monthData}>
               <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
               <XAxis
                 dataKey="day"

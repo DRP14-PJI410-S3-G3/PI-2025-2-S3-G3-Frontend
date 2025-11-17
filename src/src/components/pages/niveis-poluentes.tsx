@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import { PageHeader } from "@/components/page-header";
 import {
   Card,
@@ -19,65 +20,56 @@ import {
   ResponsiveContainer,
 } from "recharts";
 
-// Mock data for hourly average
-const hourlyData = [
-  { hour: "0h", CO: 0.4, NOx: 0.6, "PM 2,5": 0.3, "PM 10": 0.5 },
-  { hour: "1h", CO: 0.35, NOx: 0.5, "PM 2,5": 0.25, "PM 10": 0.4 },
-  { hour: "2h", CO: 0.3, NOx: 0.45, "PM 2,5": 0.2, "PM 10": 0.35 },
-  { hour: "3h", CO: 0.25, NOx: 0.4, "PM 2,5": 0.2, "PM 10": 0.3 },
-  { hour: "4h", CO: 0.25, NOx: 0.35, "PM 2,5": 0.2, "PM 10": 0.3 },
-  { hour: "5h", CO: 0.3, NOx: 0.45, "PM 2,5": 0.25, "PM 10": 0.35 },
-  { hour: "6h", CO: 0.5, NOx: 0.7, "PM 2,5": 0.45, "PM 10": 0.6 },
-  { hour: "7h", CO: 0.75, NOx: 0.9, "PM 2,5": 0.65, "PM 10": 0.8 },
-  { hour: "8h", CO: 0.9, NOx: 0.95, "PM 2,5": 0.8, "PM 10": 0.9 },
-  { hour: "9h", CO: 0.85, NOx: 0.9, "PM 2,5": 0.75, "PM 10": 0.85 },
-  { hour: "10h", CO: 0.75, NOx: 0.8, "PM 2,5": 0.65, "PM 10": 0.75 },
-  { hour: "11h", CO: 0.7, NOx: 0.75, "PM 2,5": 0.6, "PM 10": 0.7 },
-  { hour: "12h", CO: 0.65, NOx: 0.7, "PM 2,5": 0.55, "PM 10": 0.65 },
-  { hour: "13h", CO: 0.6, NOx: 0.65, "PM 2,5": 0.5, "PM 10": 0.6 },
-  { hour: "14h", CO: 0.55, NOx: 0.6, "PM 2,5": 0.45, "PM 10": 0.55 },
-  { hour: "15h", CO: 0.5, NOx: 0.55, "PM 2,5": 0.4, "PM 10": 0.5 },
-  { hour: "16h", CO: 0.55, NOx: 0.65, "PM 2,5": 0.45, "PM 10": 0.55 },
-  { hour: "17h", CO: 0.7, NOx: 0.85, "PM 2,5": 0.6, "PM 10": 0.75 },
-  { hour: "18h", CO: 0.85, NOx: 0.95, "PM 2,5": 0.75, "PM 10": 0.85 },
-  { hour: "19h", CO: 0.8, NOx: 0.9, "PM 2,5": 0.7, "PM 10": 0.8 },
-  { hour: "20h", CO: 0.65, NOx: 0.75, "PM 2,5": 0.55, "PM 10": 0.65 },
-  { hour: "21h", CO: 0.55, NOx: 0.65, "PM 2,5": 0.45, "PM 10": 0.55 },
-  { hour: "22h", CO: 0.5, NOx: 0.6, "PM 2,5": 0.4, "PM 10": 0.5 },
-  { hour: "23h", CO: 0.45, NOx: 0.55, "PM 2,5": 0.35, "PM 10": 0.45 },
-];
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
-// Mock data for weekly comparison
-const weeklyData = [
-  { day: "Dom", CO: 0.7, NOx: 0.9, "PM 2,5": 0.6, "PM 10": 0.8 },
-  { day: "Seg", CO: 1.2, NOx: 1.4, "PM 2,5": 1.0, "PM 10": 1.3 },
-  { day: "Ter", CO: 1.3, NOx: 1.5, "PM 2,5": 1.1, "PM 10": 1.4 },
-  { day: "Qua", CO: 1.2, NOx: 1.4, "PM 2,5": 1.0, "PM 10": 1.3 },
-  { day: "Qui", CO: 1.25, NOx: 1.45, "PM 2,5": 1.05, "PM 10": 1.35 },
-  { day: "Sex", CO: 1.35, NOx: 1.55, "PM 2,5": 1.15, "PM 10": 1.45 },
-  { day: "Sáb", CO: 0.9, NOx: 1.1, "PM 2,5": 0.75, "PM 10": 1.0 },
-];
+async function fetchHourlyAverages(startDate: string, endDate: string) {
+  const response = await fetch(`${API_BASE_URL}/emissions/hourly-average?start_date=${startDate}&end_date=${endDate}`);
+  const data = await response.json();
 
-// Mock data for monthly comparison
-const monthlyData = [
-  { month: "Jan", CO: 1.5, NOx: 1.9, "PM 2,5": 1.35, "PM 10": 1.7 },
-  { month: "Fev", CO: 1.4, NOx: 1.8, "PM 2,5": 1.25, "PM 10": 1.6 },
-  { month: "Mar", CO: 1.25, NOx: 1.65, "PM 2,5": 1.1, "PM 10": 1.5 },
-  { month: "Abr", CO: 1.15, NOx: 1.5, "PM 2,5": 1.0, "PM 10": 1.4 },
-  { month: "Mai", CO: 1.05, NOx: 1.4, "PM 2,5": 0.9, "PM 10": 1.25 },
-  { month: "Jun", CO: 1.0, NOx: 1.3, "PM 2,5": 0.85, "PM 10": 1.15 },
-  { month: "Jul", CO: 0.9, NOx: 1.2, "PM 2,5": 0.8, "PM 10": 1.05 },
-  { month: "Ago", CO: 1.0, NOx: 1.35, "PM 2,5": 0.9, "PM 10": 1.2 },
-  { month: "Set", CO: 1.2, NOx: 1.5, "PM 2,5": 1.05, "PM 10": 1.35 },
-  { month: "Out", CO: 1.35, NOx: 1.7, "PM 2,5": 1.2, "PM 10": 1.55 },
-  { month: "Nov", CO: 1.45, NOx: 1.85, "PM 2,5": 1.3, "PM 10": 1.65 },
-  { month: "Dez", CO: 1.55, NOx: 1.95, "PM 2,5": 1.4, "PM 10": 1.75 },
-];
+  return data;
+}
+
+async function fetchWeeklyAverages(startDate: string, endDate: string) {
+  const response = await fetch(`${API_BASE_URL}/emissions/weekly-average?start_date=${startDate}&end_date=${endDate}`);
+  const data = await response.json();
+
+  return data;
+}
+
+async function fetchMonthlyAverages(startDate: string, endDate: string) {
+  const response = await fetch(`${API_BASE_URL}/emissions/monthly-average?start_date=${startDate}&end_date=${endDate}`);
+  const data = await response.json();
+
+  return data;
+}
 
 export function NiveisPoluentes() {
+
+  const [startDate, setStartDate] = useState("2024-01-01");
+  const [endDate, setEndDate] = useState("2024-12-31");
+  const [hourlyData, setHourlyData] = useState([]);
+  const [weeklyData, setWeeklyData] = useState([]);
+  const [monthlyData, setMonthlyData] = useState([]);
+
+  useEffect(() => {
+    if (startDate && endDate) {
+      console.log(`Buscando dados de ${startDate} até ${endDate}`);
+      fetchHourlyAverages(startDate, endDate).then(setHourlyData);
+      fetchWeeklyAverages(startDate, endDate).then(setWeeklyData);
+      fetchMonthlyAverages(startDate, endDate).then(setMonthlyData);
+    }
+  }, [startDate, endDate]);
+
   return (
     <div className="space-y-6">
-      <PageHeader title="Níveis de Poluentes" />
+
+      <PageHeader
+        title="Níveis de Poluentes"
+        startDate={startDate}
+        endDate={endDate}
+        onStartDateChange={setStartDate}
+        onEndDateChange={setEndDate}
+      />
 
       {/* Hourly Average Chart */}
       <Card>
@@ -93,11 +85,12 @@ export function NiveisPoluentes() {
               <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
               <XAxis
                 dataKey="hour"
+                name="Hora"
+                tickFormatter={(value) => `${value}h`}
                 className="text-xs"
                 tick={{ fill: "hsl(var(--foreground))" }}
               />
               <YAxis
-                domain={[0, 1.2]}
                 className="text-xs"
                 tick={{ fill: "hsl(var(--foreground))" }}
               />
@@ -112,25 +105,29 @@ export function NiveisPoluentes() {
               <Legend />
               <Line
                 type="monotone"
-                dataKey="CO"
+                dataKey="avg_co"
+                name="CO"
                 stroke="hsl(var(--chart-1))"
                 strokeWidth={2}
               />
               <Line
                 type="monotone"
-                dataKey="NOx"
+                dataKey="avg_nox"
+                name="NOx"
                 stroke="hsl(var(--chart-2))"
                 strokeWidth={2}
               />
               <Line
                 type="monotone"
-                dataKey="PM 2,5"
+                dataKey="avg_mp25"
+                name="PM2,5"
                 stroke="hsl(var(--chart-3))"
                 strokeWidth={2}
               />
               <Line
                 type="monotone"
-                dataKey="PM 10"
+                dataKey="avg_mp10"
+                name="PM10"
                 stroke="hsl(var(--chart-4))"
                 strokeWidth={2}
               />
@@ -153,11 +150,11 @@ export function NiveisPoluentes() {
               <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
               <XAxis
                 dataKey="day"
+                name="Dia"
                 className="text-xs"
                 tick={{ fill: "hsl(var(--foreground))" }}
               />
               <YAxis
-                domain={[0, 1.6]}
                 className="text-xs"
                 tick={{ fill: "hsl(var(--foreground))" }}
                 tickFormatter={(value) => value.toFixed(1)}
@@ -171,10 +168,10 @@ export function NiveisPoluentes() {
                 }}
               />
               <Legend />
-              <Bar dataKey="CO" stackId="a" fill="hsl(var(--chart-1))" />
-              <Bar dataKey="NOx" stackId="a" fill="hsl(var(--chart-2))" />
-              <Bar dataKey="PM 2,5" stackId="a" fill="hsl(var(--chart-3))" />
-              <Bar dataKey="PM 10" stackId="a" fill="hsl(var(--chart-4))" />
+              <Bar dataKey="avg_co" name="CO" stackId="a" fill="hsl(var(--chart-1))" />
+              <Bar dataKey="avg_nox" name="NOx" stackId="a" fill="hsl(var(--chart-2))" />
+              <Bar dataKey="avg_mp25" name="PM 2,5" stackId="a" fill="hsl(var(--chart-3))" />
+              <Bar dataKey="avg_mp10" name="PM 10" stackId="a" fill="hsl(var(--chart-4))" />
             </BarChart>
           </ResponsiveContainer>
         </CardContent>
@@ -194,11 +191,11 @@ export function NiveisPoluentes() {
               <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
               <XAxis
                 dataKey="month"
+                name="Mês"
                 className="text-xs"
                 tick={{ fill: "hsl(var(--foreground))" }}
               />
               <YAxis
-                domain={[0, 2]}
                 className="text-xs"
                 tick={{ fill: "hsl(var(--foreground))" }}
                 tickFormatter={(value) => value.toFixed(1)}
@@ -212,10 +209,10 @@ export function NiveisPoluentes() {
                 }}
               />
               <Legend />
-              <Bar dataKey="CO" stackId="a" fill="hsl(var(--chart-1))" />
-              <Bar dataKey="NOx" stackId="a" fill="hsl(var(--chart-2))" />
-              <Bar dataKey="PM 2,5" stackId="a" fill="hsl(var(--chart-3))" />
-              <Bar dataKey="PM 10" stackId="a" fill="hsl(var(--chart-4))" />
+              <Bar dataKey="avg_co" name="CO" stackId="a" fill="hsl(var(--chart-1))" />
+              <Bar dataKey="avg_nox" name="NOx" stackId="a" fill="hsl(var(--chart-2))" />
+              <Bar dataKey="avg_mp25" name="PM 2,5" stackId="a" fill="hsl(var(--chart-3))" />
+              <Bar dataKey="avg_mp10" name="PM 10" stackId="a" fill="hsl(var(--chart-4))" />
             </BarChart>
           </ResponsiveContainer>
         </CardContent>

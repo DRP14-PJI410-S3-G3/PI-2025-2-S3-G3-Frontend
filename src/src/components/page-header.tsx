@@ -1,18 +1,28 @@
-import { useState } from "react";
+//import { useState } from "react";
 import { Calendar } from "lucide-react";
 import { Input } from "@/components/ui/input";
 
 interface PageHeaderProps {
   title: string;
   showPeriodPicker?: boolean;
+  startDate?: string;
+  endDate?: string;
+  onStartDateChange?: (date: string) => void;
+  onEndDateChange?: (date: string) => void;
 }
 
 export function PageHeader({
   title,
   showPeriodPicker = true,
+
+  startDate,
+  endDate,
+  onStartDateChange,
+  onEndDateChange,
 }: PageHeaderProps) {
-  const [startDate, setStartDate] = useState("");
-  const [endDate, setEndDate] = useState("");
+  
+  //const [startDate, setStartDate] = useState("");
+  //const [endDate, setEndDate] = useState("");
 
   return (
     <div className="mb-6 sm:mb-8">
@@ -33,14 +43,14 @@ export function PageHeader({
             <Input
               type="date"
               value={startDate}
-              onChange={(e) => setStartDate(e.target.value)}
+              onChange={(e) => onStartDateChange?.(e.target.value)}
               className="w-full sm:w-auto"
             />
             <span className="text-muted-foreground hidden sm:inline">até</span>
             <Input
               type="date"
               value={endDate}
-              onChange={(e) => setEndDate(e.target.value)}
+              onChange={(e) => onEndDateChange?.(e.target.value)}
               className="w-full sm:w-auto"
             />
           </div>

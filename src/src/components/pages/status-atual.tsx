@@ -22,9 +22,9 @@ import {
 
 // Mock data for forecast
 const forecastData = [
-  { hour: "21h", CO: 0.8, NOx: 0.5, "PM 2,5": 0.2, "PM 10": 0.2 },
-  { hour: "22h", CO: 0.8, NOx: 0.7, "PM 2,5": 0.1, "PM 10": 0.1 },
-  { hour: "23h", CO: 0.6, NOx: 0.4, "PM 2,5": 0.1, "PM 10": 0.3 },
+  { hour: "+1h", CO: 2.3, NOx: 12.8, "PM 2,5": 1.6, "PM 10": 15.1 },
+  { hour: "+2h", CO: 2.6, NOx: 12.8, "PM 2,5": 1.8, "PM 10": 8.1 },
+  { hour: "+3h", CO: 3, NOx: 15.2, "PM 2,5": 2, "PM 10": 10 },
 ];
 
 // Mock data for weekly comparison
@@ -82,8 +82,8 @@ export function StatusAtual() {
   };
 
   // Mock data - replace with actual data from your API
-  const exceedLimitProbability = 15; // Percentage
-  const aqiReading = 100;
+  const exceedLimitProbability = 2.56; // Percentage
+  const aqiReading = 40;
   const airQuality = getAirQualityInfo(aqiReading);
 
   return (
